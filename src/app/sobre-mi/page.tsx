@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { site } from "@/config/site";
+import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 
 export default function SobreMiPage() {
@@ -12,7 +14,7 @@ export default function SobreMiPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 pt-28 pb-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -39,11 +41,14 @@ export default function SobreMiPage() {
             </p>
           </div>
 
-          <div className="relative h-64 md:h-auto rounded-lg overflow-hidden bg-muted">
-            {/* Placeholder para tu foto */}
-            <div className="flex items-center justify-center h-full text-muted-foreground">
-              Tu Foto
-            </div>
+          <div className="relative h-80 md:h-auto rounded-lg overflow-hidden bg-muted">
+            <Image
+              src="/gusblackwhite.png"
+              alt={site.name}
+              fill
+              sizes="(min-width: 768px) 280px, 100vw"
+              className="object-cover object-[50%_60%]"
+            />
           </div>
         </div>
 
@@ -92,25 +97,23 @@ export default function SobreMiPage() {
           </div>
         </div>
 
-        {/* Experience Section (opcional) */}
         <div className="mt-12">
-          <h2 className="text-2xl font-bold mb-6">Experiencia</h2>
+          <h2 className="text-2xl font-bold mb-6">Formación</h2>
+          <div className="border-l-2 border-primary pl-4">
+            <h3 className="text-xl font-semibold">Ingeniería de Sistemas</h3>
+            <p className="text-primary">Estudiante • {site.location}</p>
+          </div>
+        </div>
+
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold mb-6">Proyectos propios</h2>
           <div className="space-y-6">
-            <div className="border-l-2 border-primary pl-4">
-              <h3 className="text-xl font-semibold">Título del Puesto</h3>
-              <p className="text-primary mb-2">Empresa • 2023 - Presente</p>
-              <p className="text-muted-foreground">
-                Descripción de tus responsabilidades y logros en esta posición.
-              </p>
-            </div>
-            
-            <div className="border-l-2 pl-4">
-              <h3 className="text-xl font-semibold">Título del Puesto Anterior</h3>
-              <p className="text-muted-foreground mb-2">Empresa Anterior • 2021 - 2023</p>
-              <p className="text-muted-foreground">
-                Descripción de tus responsabilidades y logros en esta posición.
-              </p>
-            </div>
+            {projects.map((project) => (
+              <div key={project.id} className="border-l-2 border-primary pl-4">
+                <h3 className="text-xl font-semibold">{project.title}</h3>
+                <p className="text-muted-foreground">{project.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </motion.div>

@@ -2,26 +2,25 @@ import { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    id: "1",
-    title: "Proyecto Ejemplo 1",
-    description: "Descripción breve de tu proyecto destacado",
-    longDescription: "Descripción completa del proyecto, explicando el problema que resuelve, las tecnologías utilizadas y el impacto.",
-    image: "/projects/project-1.jpg",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
-    githubUrl: "https://github.com/tuusuario/proyecto1",
-    liveUrl: "https://proyecto1.vercel.app",
+    id: "prime",
+    title: "Prime",
+    description:
+      "Tu gimnasio y tus hábitos convertidos en un RPG: rutinas con sobrecarga progresiva, misiones diarias y una hoja de personaje que sube de nivel. Se instala en el celular y funciona sin internet.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "Supabase", "PWA"],
+    githubUrl: "https://github.com/MandragoraDev/my-prime",
+    liveUrl: "https://my-prime-coral.vercel.app",
     featured: true,
   },
   {
-    id: "2",
-    title: "Proyecto Ejemplo 2",
-    description: "Otro proyecto interesante que has desarrollado",
-    image: "/projects/project-2.jpg",
-    tags: ["React", "Node.js", "MongoDB"],
-    githubUrl: "https://github.com/tuusuario/proyecto2",
+    id: "retama-spa",
+    title: "Retama Spa",
+    description:
+      "Demo de una app para spas: la clienta reserva y junta sellos con un código QR, y la dueña maneja su agenda. Usa datos de ejemplo guardados en el navegador.",
+    tags: ["JavaScript", "HTML/CSS", "PWA", "QR"],
+    githubUrl: "https://github.com/MandragoraDev/retama-spa",
+    liveUrl: "https://mandragoradev.github.io/retama-spa/",
     featured: true,
   },
-  // Agrega más proyectos aquí
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);

@@ -2,11 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { Github, Linkedin, Code2, Rocket, Award, Shield, BookOpen } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
+import { site } from "@/config/site";
 import { featuredProjects } from "@/data/projects";
 
 export default function Home() {
-  const email = "gustavovillarroel@gmail.com";
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -65,7 +64,7 @@ export default function Home() {
               
               <div className="flex items-center gap-4">
                 <Link
-                  href="https://github.com/NotoshaDev"
+                  href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-terminal-muted hover:text-terminal-green hover:scale-110 transition-all"
@@ -74,7 +73,7 @@ export default function Home() {
                   <Github size={20} />
                 </Link>
                 <Link
-                  href="https://www.linkedin.com/in/gustavo-ernesto-villarroel-espinoza-4184ab246/"
+                  href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-terminal-muted hover:text-terminal-green hover:scale-110 transition-all"
@@ -275,7 +274,7 @@ export default function Home() {
               Iniciar conversación
             </Link>
             <a
-              href={`mailto:${email}`}
+              href={`mailto:${site.email}`}
               className="px-6 py-3 border border-terminal-border rounded hover:border-terminal-green transition-colors"
             >
               Enviar email

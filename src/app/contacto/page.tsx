@@ -4,8 +4,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
+import { site } from "@/config/site";
+import { CONTACT_LIMITS } from "@/lib/contact";
 
 export default function ContactoPage() {
   const [formData, setFormData] = useState({
@@ -16,17 +18,24 @@ export default function ContactoPage() {
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const website = new FormData(e.currentTarget).get("website");
     setStatus("sending");
-    
-    // Aquí puedes integrar un servicio de email como Resend, SendGrid, etc.
-    // Por ahora, solo simulamos el envío
-    setTimeout(() => {
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website }),
+      });
+      if (!response.ok) throw new Error(`Error ${response.status}`);
       setStatus("sent");
       setFormData({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setStatus("idle"), 3000);
-    }, 1000);
+    } catch {
+      // Se conserva lo escrito para que la persona pueda reintentar.
+      setStatus("error");
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -37,7 +46,7 @@ export default function ContactoPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 pt-28 pb-16">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -69,6 +78,7 @@ export default function ContactoPage() {
                       type="text"
                       id="name"
                       name="name"
+                      maxLength={CONTACT_LIMITS.name}
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -85,6 +95,7 @@ export default function ContactoPage() {
                       type="email"
                       id="email"
                       name="email"
+                      maxLength={CONTACT_LIMITS.email}
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -101,6 +112,7 @@ export default function ContactoPage() {
                       type="text"
                       id="subject"
                       name="subject"
+                      maxLength={CONTACT_LIMITS.subject}
                       value={formData.subject}
                       onChange={handleChange}
                       required
@@ -116,6 +128,7 @@ export default function ContactoPage() {
                     <textarea
                       id="message"
                       name="message"
+                      maxLength={CONTACT_LIMITS.message}
                       value={formData.message}
                       onChange={handleChange}
                       required
@@ -125,15 +138,35 @@ export default function ContactoPage() {
                     />
                   </div>
 
+                  {/* Campo trampa para bots: oculto a las personas */}
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
+
                   <Button 
                     type="submit" 
                     className="w-full"
                     disabled={status === "sending"}
                   >
-                    {status === "sending" ? "Enviando..." : 
-                     status === "sent" ? "¡Mensaje enviado!" : 
-                     "Enviar mensaje"}
+                    {status === "sending" ? "Enviando..." : "Enviar mensaje"}
                   </Button>
+
+                  <div aria-live="polite" className="text-sm">
+                    {status === "sent" && (
+                      <p className="text-primary">¡Mensaje enviado! Te responderé lo antes posible.</p>
+                    )}
+                    {status === "error" && (
+                      <p className="text-destructive">
+                        No se pudo enviar el mensaje. Escríbeme a{" "}
+                        <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
+                      </p>
+                    )}
+                  </div>
                 </form>
               </CardContent>
             </Card>
@@ -147,16 +180,16 @@ export default function ContactoPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <Link 
-                  href="mailto:tu@email.com"
+                  href={`mailto:${site.email}`}
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Mail size={20} />
-                  <span>tu@email.com</span>
+                  <span className="break-all">{site.email}</span>
                 </Link>
 
                 <div className="flex items-center gap-3 text-muted-foreground">
                   <MapPin size={20} />
-                  <span>Tu Ciudad, País</span>
+                  <span>{site.location}</span>
                 </div>
               </CardContent>
             </Card>
@@ -167,7 +200,7 @@ export default function ContactoPage() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <Link
-                  href="https://github.com/tuusuario"
+                  href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
@@ -177,13 +210,23 @@ export default function ContactoPage() {
                 </Link>
 
                 <Link
-                  href="https://linkedin.com/in/tuusuario"
+                  href={site.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <Linkedin size={20} />
                   <span>LinkedIn</span>
+                </Link>
+
+                <Link
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Instagram size={20} />
+                  <span>Instagram</span>
                 </Link>
               </CardContent>
             </Card>

@@ -3,22 +3,21 @@ import ProjectCard from "@/components/ProjectCard";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Proyectos - Tu Nombre",
+  title: "Proyectos - Gustavo Villarroel",
   description: "Explora mis proyectos de desarrollo web y aplicaciones",
 };
 
 export default function ProyectosPage() {
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 pt-28 pb-16">
       <div className="max-w-3xl mb-12">
         <h1 className="text-4xl font-bold mb-4">Proyectos</h1>
         <p className="text-xl text-muted-foreground">
-          Una colección de proyectos en los que he trabajado. Desde aplicaciones web 
-          completas hasta componentes y herramientas útiles.
+          Proyectos propios que puedes probar en línea y cuyo código está en GitHub.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}

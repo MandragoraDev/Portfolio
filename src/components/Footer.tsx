@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { site } from "@/config/site";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -9,12 +10,12 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
           <p className="text-sm text-terminal-muted">
-            <span className="text-terminal-green">©</span> {currentYear} Gustavo Villarroel. Todos los derechos reservados.
+            <span className="text-terminal-green">©</span> {currentYear} {site.name}. Todos los derechos reservados.
           </p>
           
           <div className="flex gap-4">
             <Link
-              href="https://github.com/tuusuario"
+              href={site.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-terminal-muted hover:text-terminal-green transition-colors"
@@ -23,7 +24,7 @@ export default function Footer() {
               <Github size={20} />
             </Link>
             <Link
-              href="https://linkedin.com/in/tuusuario"
+              href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="text-terminal-muted hover:text-terminal-green transition-colors"
@@ -32,16 +33,16 @@ export default function Footer() {
               <Linkedin size={20} />
             </Link>
             <Link
-              href="https://twitter.com/tuusuario"
+              href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="text-terminal-muted hover:text-terminal-green transition-colors"
-              aria-label="Twitter"
+              aria-label="Instagram"
             >
-              <Twitter size={20} />
+              <Instagram size={20} />
             </Link>
             <Link
-              href="mailto:gustavovillarroel@gmail.com"
+              href={`mailto:${site.email}`}
               className="text-terminal-muted hover:text-terminal-green transition-colors"
               aria-label="Email"
             >

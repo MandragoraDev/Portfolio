@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { site } from "@/config/site";
 import { Menu, X, Home, Briefcase, User, Mail, Zap } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -46,7 +47,7 @@ export default function Navbar() {
               <Zap size={20} fill="currentColor" />
             </span>
             <span className="text-terminal-fg group-hover:text-terminal-green transition-colors duration-300">
-              NotoshaDev
+              {site.brand}
             </span>
             <span className="text-terminal-green animate-pulse">_</span>
           </Link>
@@ -104,7 +105,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             className={cn(
-              "md:hidden p-2 rounded transition-all duration-300",
+              "md:hidden ml-auto p-2 rounded transition-all duration-300",
               isOpen 
                 ? "text-terminal-green bg-terminal-green/10 rotate-90" 
                 : "text-terminal-muted hover:text-terminal-green hover:bg-terminal-green/5"
