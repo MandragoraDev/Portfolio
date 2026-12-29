@@ -6,9 +6,9 @@ import MotionToggle from "@/components/MotionToggle";
 import Navbar from "@/components/Navbar";
 import ThermalFigure from "@/components/ThermalFigure";
 import { site } from "@/config/site";
-import { projects } from "@/data/projects";
+import { projectGroups } from "@/data/projects";
 
-const prime = projects.find((project) => project.id === "prime")!;
+const prime = projectGroups.flatMap(({ projects }) => projects).find((project) => project.id === "prime")!;
 
 const title = `Prime, un proyecto de ${site.name}`;
 const description =
@@ -82,7 +82,7 @@ export default function PrimePage() {
               <p className="max-w-[46ch] text-ash">{prime.tags.join(", ")}</p>
               <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-medium">
                 <a href={prime.liveUrl} target="_blank" rel="noopener noreferrer" className="link">
-                  Abrir demo →
+                  {prime.liveLabel} →
                 </a>
                 <a href={prime.githubUrl} target="_blank" rel="noopener noreferrer" className="link">
                   Ver código →
