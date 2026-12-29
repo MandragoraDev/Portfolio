@@ -1,10 +1,11 @@
 /**
  * Figuras térmicas dibujadas con WebGL.
  * `band`: franja de la portada. `mass`: mancha de calor sin forma fija. `wave`: onda.
+ * `halo`: calor que sale de un rectángulo centrado, para poner detrás de una foto.
  */
-export type ThermalShape = "band" | "mass" | "wave";
+export type ThermalShape = "band" | "mass" | "wave" | "halo";
 
-const SHAPE_ID: Record<ThermalShape, number> = { band: 0, mass: 1, wave: 2 };
+const SHAPE_ID: Record<ThermalShape, number> = { band: 0, mass: 1, wave: 2, halo: 3 };
 const MAX_PIXELS = 1_600_000;
 const BACKGROUND = "vec3(.027)";
 
@@ -75,7 +76,15 @@ void main(){
   vec2 p=gl_FragCoord.xy/uSize;p.y=1.-p.y;
   float ratio=uSize.y/uSize.x,u;
 
-  if(uShape>.5&&uShape<1.5){
+  if(uShape>2.5){
+    // El rectángulo ocupa el centro y deja un margen del 15 % en cada lado.
+    vec2 outside=max(abs(p-.5)-.347,0.)*vec2(1.,ratio);
+    vec2 q=p*vec2(1.,ratio),near=(p-uPointer.xy)*vec2(1.,ratio);
+    float n=noise(q*3.2+uSeed+vec2(uTime*.16,-uTime*.11))*.65+noise(q*7.+uSeed-uTime*.13)*.35;
+    float reach=.035+.115*smoothstep(.2,.75,n);
+    reach=min(.15,reach+.06*exp(-dot(near,near)/.05)*uPointer.z);
+    u=.72*(1.-length(outside)/reach);
+  }else if(uShape>.5&&uShape<1.5){
     vec2 q=p*vec2(1.,ratio);
     vec2 pull=(q-uPointer.xy*vec2(1.,ratio));
     q-=pull*.35*exp(-dot(pull,pull)/.05)*uPointer.z;
@@ -101,7 +110,7 @@ void main(){
     color=mix(color,cold,smoothstep(0.,.25,uCool));
   }
 
-  float alpha=1.;
+  float alpha=uShape>2.5?smoothstep(0.,.16,u):1.; // el halo deja ver el fondo
   if(uReveal>0.){
     vec2 d=(p-uPointer.xy)*vec2(1.,ratio);
     float edge=length(d)+.22*(noise(p*vec2(4.,4.*ratio)+uSeed+uTime*.2)-.5);

@@ -22,7 +22,7 @@ export default function Footer() {
           </li>
         ))}
         <li>
-          <a href="#inicio" className="link">
+          <a href="#top" className="link">
             Volver arriba
           </a>
         </li>

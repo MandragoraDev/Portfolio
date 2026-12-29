@@ -47,7 +47,8 @@
 }
 
 @utility shell {
-  padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+  /* En monitores anchos el contenido se centra y no pasa de 100rem. */
+  padding-inline: max(clamp(1.25rem, 4vw, 4.5rem), (100% - 100rem) / 2);
 }
 
 @utility link {
@@ -59,4 +60,21 @@
   &:hover {
     text-decoration-color: currentColor;
   }
+}
+
+/*
+ * Mancha de calor muy tenue detrás del contenido. Cada una va en su propia capa
+ * para que el navegador no la vuelva a dibujar cuando se mueven las figuras.
+ * El grano evita que el degradado se vea en franjas.
+ */
+@utility glow {
+  position: absolute;
+  z-index: -1;
+  width: 44vw;
+  min-width: 22rem;
+  height: 72rem;
+  pointer-events: none;
+  will-change: transform;
+  background: url("/grain.png") var(--glow);
+  mask-image: radial-gradient(100% 50% at var(--glow-side) center, #000, transparent);
 }

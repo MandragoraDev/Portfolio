@@ -6,9 +6,14 @@ import "./globals.css";
 const golos = Golos_Text({ subsets: ["latin"], variable: "--font-golos" });
 const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded" });
 
+const title = `${site.name}, ${site.role}`;
+const description = `${site.role} en ${site.location}. Páginas web, tiendas, chatbots con IA y automatizaciones.`;
+
 export const metadata: Metadata = {
-  title: `${site.name}, desarrollador web`,
-  description: `Desarrollador web en ${site.location}. Aplicaciones con React y Next.js, de la interfaz a la base de datos.`,
+  title,
+  description,
+  openGraph: { title, description, siteName: site.brand, locale: "es_BO", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#070707" };
