@@ -36,7 +36,9 @@ export default function Home() {
               Villarroel
             </h1>
             <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-3 sm:mt-10">
-              <p>Desarrollador web. {site.location}</p>
+              <p>
+                {site.role}. <span className="whitespace-nowrap">{site.location}</span>
+              </p>
               <div className="pointer-events-auto">
                 <MotionToggle />
               </div>

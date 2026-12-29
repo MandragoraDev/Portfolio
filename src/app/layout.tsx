@@ -6,8 +6,8 @@ import "./globals.css";
 const golos = Golos_Text({ subsets: ["latin"], variable: "--font-golos" });
 const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded" });
 
-const title = `${site.name}, desarrollador web`;
-const description = `Desarrollador web en ${site.location}. Aplicaciones con React y Next.js, de la interfaz a la base de datos.`;
+const title = `${site.name}, ${site.role}`;
+const description = `${site.role} en ${site.location}. Páginas web, tiendas, chatbots con IA y automatizaciones.`;
 
 export const metadata: Metadata = {
   title,
