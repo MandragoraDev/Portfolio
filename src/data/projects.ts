@@ -9,6 +9,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "Supabase", "PWA"],
     githubUrl: "https://github.com/MandragoraDev/my-prime",
     liveUrl: "https://my-prime-coral.vercel.app",
+    caseUrl: "/proyectos/prime",
     image: "/projects/prime.webp",
     imageAlt: "Tres pantallas de Prime en el celular: hoy, gimnasio y personaje",
     figure: "mass",

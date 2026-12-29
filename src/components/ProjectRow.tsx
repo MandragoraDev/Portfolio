@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import ThermalFigure from "@/components/ThermalFigure";
 import type { Project } from "@/types";
 
@@ -13,6 +14,11 @@ export default function ProjectRow({ project }: { project: Project }) {
         <p className="mt-5 max-w-[46ch] text-lg text-ash">{project.description}</p>
         <p className="mt-5 max-w-[46ch]">{project.tags.join(", ")}</p>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-medium md:mt-auto md:pt-8">
+          {project.caseUrl && (
+            <Link href={project.caseUrl} className="link">
+              Cómo lo hice<span className="sr-only">: {project.title}</span> →
+            </Link>
+          )}
           {project.liveUrl && (
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link">
               Abrir demo<span className="sr-only"> de {project.title}</span> →

@@ -7,6 +7,8 @@ export interface Project {
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
+  /** Página que cuenta cómo se hizo. */
+  caseUrl?: string;
   /** Captura en `public/`, en proporción 4:3. */
   image: string;
   imageAlt: string;
