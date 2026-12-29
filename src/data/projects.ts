@@ -9,7 +9,9 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "Supabase", "PWA"],
     githubUrl: "https://github.com/MandragoraDev/my-prime",
     liveUrl: "https://my-prime-coral.vercel.app",
-    featured: true,
+    image: "/projects/prime.webp",
+    imageAlt: "Tres pantallas de Prime en el celular: hoy, gimnasio y personaje",
+    figure: "mass",
   },
   {
     id: "retama-spa",
@@ -19,8 +21,8 @@ export const projects: Project[] = [
     tags: ["JavaScript", "HTML/CSS", "PWA", "QR"],
     githubUrl: "https://github.com/MandragoraDev/retama-spa",
     liveUrl: "https://mandragoradev.github.io/retama-spa/",
-    featured: true,
+    image: "/projects/retama-spa.webp",
+    imageAlt: "Pantalla de entrada de Retama Spa para la clienta",
+    figure: "wave",
   },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);

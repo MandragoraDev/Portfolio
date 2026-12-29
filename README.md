@@ -1,10 +1,11 @@
 # Portfolio de Gustavo Villarroel
 
-Sitio personal con estética de terminal: proyectos, presentación y formulario de contacto.
+Sitio personal de una sola página: proyectos, presentación y formulario de contacto, con figuras térmicas
+interactivas dibujadas en WebGL.
 
 **Demo:** https://portfolio-alpha-ivory-54.vercel.app
 
-Next.js (App Router) · TypeScript · Tailwind CSS 4 · Framer Motion · Resend
+Next.js (App Router) · TypeScript · Tailwind CSS 4 · Resend
 
 ## Desarrollo
 
@@ -20,8 +21,14 @@ npm run build
 | Qué | Dónde |
 | --- | --- |
 | Correo, ubicación, marca y redes | `src/config/site.ts` |
-| Proyectos | `src/data/projects.ts` |
+| Proyectos | `src/data/projects.ts` (capturas 4:3 en `public/projects`) |
 | Habilidades de «Sobre mí» | `src/data/skills.ts` |
+
+## Figuras térmicas
+
+`src/lib/thermal.ts` contiene el shader y su ciclo de vida; `src/components/ThermalFigure.tsx` lo conecta con el cursor,
+el teclado y el desplazamiento. Solo se animan mientras están en pantalla y respetan «reducir movimiento». Sin WebGL, los
+proyectos muestran directamente su captura.
 
 ## Formulario de contacto
 
