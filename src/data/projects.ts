@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     id: "prime",
     title: "Prime",
+    kind: "Proyecto personal",
     description:
       "Tu gimnasio y tus hábitos convertidos en un RPG: rutinas con sobrecarga progresiva, misiones diarias y una hoja de personaje que sube de nivel. Se instala en el celular y funciona sin internet.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "Supabase", "PWA"],
@@ -17,8 +18,9 @@ export const projects: Project[] = [
   {
     id: "retama-spa",
     title: "Retama Spa",
+    kind: "Demo",
     description:
-      "Demo de una app para spas: la clienta reserva y junta sellos con un código QR, y la dueña maneja su agenda. Usa datos de ejemplo guardados en el navegador.",
+      "App para spas: la clienta reserva y junta sellos con un código QR, y la dueña maneja su agenda. Usa datos de ejemplo guardados en el navegador.",
     tags: ["JavaScript", "HTML/CSS", "PWA", "QR"],
     githubUrl: "https://github.com/MandragoraDev/retama-spa",
     liveUrl: "https://mandragoradev.github.io/retama-spa/",

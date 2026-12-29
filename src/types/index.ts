@@ -3,6 +3,8 @@ import type { ThermalShape } from "@/lib/thermal";
 export interface Project {
   id: string;
   title: string;
+  /** Qué clase de proyecto es, para no dar a entender que hubo un cliente. */
+  kind: "Proyecto personal" | "Demo" | "Cliente";
   description: string;
   tags: string[];
   githubUrl?: string;

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Mandragora from "@/components/Mandragora";
 import ThermalFigure from "@/components/ThermalFigure";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { site } from "@/config/site";
 import { CONTACT_LIMITS } from "@/lib/contact";
 import type { Thermal } from "@/lib/thermal";
@@ -60,6 +61,9 @@ export default function ContactForm() {
           <a href={`mailto:${site.email}`} className="link mt-6 inline-block text-lg break-all">
             {site.email}
           </a>
+          <div>
+            <WhatsAppButton />
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="grid gap-x-10 gap-y-8 sm:grid-cols-2">

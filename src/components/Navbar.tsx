@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/config/site";
+import { site, whatsappUrl } from "@/config/site";
 
 const LINKS = [
   { href: "/#proyectos", label: "Proyectos" },
@@ -22,6 +22,19 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+          {/* En el celular no cabe en el menú; ahí está en «Contacto». */}
+          {whatsappUrl && (
+            <li className="hidden sm:block">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2 underline-offset-[0.35em] hover:underline"
+              >
+                WhatsApp
+              </a>
+            </li>
+          )}
         </ul>
       </nav>
     </header>
