@@ -8,7 +8,7 @@ import Navbar from "@/components/Navbar";
 import ProjectRow from "@/components/ProjectRow";
 import ThermalFigure from "@/components/ThermalFigure";
 import { site } from "@/config/site";
-import { projects } from "@/data/projects";
+import { projectGroups } from "@/data/projects";
 import { services } from "@/data/services";
 import { skills } from "@/data/skills";
 import { steps } from "@/data/steps";
@@ -51,12 +51,34 @@ export default function Home() {
           {GLOWS.map((glow) => (
             <div key={glow} aria-hidden="true" className={`glow ${glow}`} />
           ))}
-          <section id="proyectos" className="shell pt-28 md:pt-40">
-            <h2 className="display mb-12 text-[clamp(2.2rem,5.5vw,5rem)] md:mb-16">Proyectos</h2>
-            {projects.map((project) => (
-              <ProjectRow key={project.id} project={project} />
+          <div id="proyectos">
+            {projectGroups.map(({ id, title, intro, invitation, projects: [first, ...rest] }) => (
+              <section key={id} aria-labelledby={id} className="shell pt-28 md:pt-40">
+                <div className="mb-12 grid items-end gap-5 md:mb-16 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+                  <h2 id={id} className="display text-[clamp(2.2rem,5.5vw,5rem)]">
+                    {title}
+                  </h2>
+                  <p className="max-w-[44ch] text-lg text-ash">{intro}</p>
+                </div>
+                <ProjectRow project={first} />
+                {rest.length > 0 && (
+                  <div className="grid md:grid-cols-2 md:gap-x-14 md:gap-y-20 md:border-t md:border-line md:pt-12">
+                    {rest.map((project) => (
+                      <ProjectRow key={project.id} project={project} compact />
+                    ))}
+                  </div>
+                )}
+                {invitation && (
+                  <p className="flex flex-wrap items-baseline gap-x-8 gap-y-3 border-t border-line pt-8 text-[clamp(1.25rem,1.9vw,1.75rem)] font-medium">
+                    {invitation}
+                    <Link href="/#contacto" className="link">
+                      Cuéntame tu idea →
+                    </Link>
+                  </p>
+                )}
+              </section>
             ))}
-          </section>
+          </div>
 
           <section id="sobre-mi" data-thermal-zone className="shell pt-28 md:pt-40">
             <div className="grid items-center gap-28 md:grid-cols-[1.5fr_1fr] md:gap-20">
