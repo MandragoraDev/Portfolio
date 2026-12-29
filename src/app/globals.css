@@ -28,6 +28,11 @@
     outline-offset: 4px;
   }
 
+  /* Al recorrer la página con el teclado, el menú fijo no tapa lo enfocado. */
+  main :is(a, button, input, textarea) {
+    scroll-margin-block: 6rem;
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }

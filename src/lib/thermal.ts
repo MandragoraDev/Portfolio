@@ -2,10 +2,11 @@
  * Figuras térmicas dibujadas con WebGL.
  * `band`: franja de la portada. `mass`: mancha de calor sin forma fija. `wave`: onda.
  * `halo`: calor que sale de un rectángulo centrado, para poner detrás de una foto.
+ * `trail`: onda que empieza fría y termina caliente; va en la dirección más larga del lienzo.
  */
-export type ThermalShape = "band" | "mass" | "wave" | "halo";
+export type ThermalShape = "band" | "mass" | "wave" | "halo" | "trail";
 
-const SHAPE_ID: Record<ThermalShape, number> = { band: 0, mass: 1, wave: 2, halo: 3 };
+const SHAPE_ID: Record<ThermalShape, number> = { band: 0, mass: 1, wave: 2, halo: 3, trail: 4 };
 const MAX_PIXELS = 1_600_000;
 const BACKGROUND = "vec3(.027)";
 
@@ -76,7 +77,23 @@ void main(){
   vec2 p=gl_FragCoord.xy/uSize;p.y=1.-p.y;
   float ratio=uSize.y/uSize.x,u;
 
-  if(uShape>2.5){
+  if(uShape>3.5){
+    // En vertical se intercambian los ejes: s.x avanza y s.y la cruza.
+    bool tall=ratio>1.;
+    vec2 s=tall?p.yx:p,m=tall?uPointer.yx:uPointer.xy;
+    float thin=tall?1./ratio:ratio,wobble=noise(vec2(s.x*4.+uSeed,uTime*.12))-.5;
+    float c=.5+.09*sin(s.x*9.+uSeed+uTime*.4)+.03*sin(s.x*19.-uTime*.55)+.12*wobble;
+    float dx=s.x-m.x,delta=m.y-c,age=uTime-uPulse.y;
+    c+=.1*delta/(.1+abs(delta))*exp(-dx*dx/.01)*uPointer.z;
+    if(age>0.&&age<4.)c+=.05*sin(s.x*30.-age*7.)*exp(-age*1.3)*smoothstep(0.,.25,age);
+    float slope=(.81*cos(s.x*9.+uSeed+uTime*.4)+.57*cos(s.x*19.-uTime*.55))*thin;
+    float width=mix(.24,.52,s.x)*(.86+.28*noise(vec2(s.x*5.-uTime*.1,uSeed+4.)));
+    u=(s.y-c)/sqrt(1.+slope*slope)/width+.5;
+    // Empieza en punta. En horizontal sale de la pantalla; en vertical también termina en punta.
+    float tip=tall?smoothstep(1.,.82,s.x):1.;
+    u=clamp((u-.5)/max(tip,.01)+.5,0.,1.);
+    u=(u<.8?u:(1.-u)*4.)*mix(.3,1.,min(1.,s.x*1.15))*smoothstep(0.,.05,s.x)*smoothstep(0.,.3,tip);
+  }else if(uShape>2.5){
     // El rectángulo ocupa el centro y deja un margen del 15 % en cada lado.
     vec2 outside=max(abs(p-.5)-.347,0.)*vec2(1.,ratio);
     vec2 q=p*vec2(1.,ratio),near=(p-uPointer.xy)*vec2(1.,ratio);
@@ -110,7 +127,7 @@ void main(){
     color=mix(color,cold,smoothstep(0.,.25,uCool));
   }
 
-  float alpha=uShape>2.5?smoothstep(0.,.16,u):1.; // el halo deja ver el fondo
+  float alpha=uShape>2.5?smoothstep(0.,.16,u):1.; // el halo y el recorrido dejan ver el fondo
   if(uReveal>0.){
     vec2 d=(p-uPointer.xy)*vec2(1.,ratio);
     float edge=length(d)+.22*(noise(p*vec2(4.,4.*ratio)+uSeed+uTime*.2)-.5);

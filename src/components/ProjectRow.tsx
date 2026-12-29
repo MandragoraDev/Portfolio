@@ -11,6 +11,7 @@ export default function ProjectRow({ project }: { project: Project }) {
     >
       <div className="flex flex-col">
         <h3 className="display text-[clamp(2rem,4.4vw,4rem)]">{project.title}</h3>
+        <p className="mt-3 font-medium">{project.kind}</p>
         <p className="mt-5 max-w-[46ch] text-lg text-ash">{project.description}</p>
         <p className="mt-5 max-w-[46ch]">{project.tags.join(", ")}</p>
         <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-medium md:mt-auto md:pt-8">

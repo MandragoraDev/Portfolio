@@ -11,6 +11,7 @@ import { site } from "@/config/site";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { skills } from "@/data/skills";
+import { steps } from "@/data/steps";
 
 /** Manchas de color del fondo, de arriba a abajo. */
 const GLOWS = [
@@ -110,6 +111,26 @@ export default function Home() {
             <p className="border-t border-line pt-6 text-ash md:pt-8">
               Trabajo con {skills.map((skill) => skill.name).join(", ")}.
             </p>
+          </section>
+
+          <section aria-labelledby="como-trabajo" data-thermal-zone className="shell pt-28 md:pt-40">
+            <h2 id="como-trabajo" className="display text-[clamp(2.2rem,5.5vw,5rem)]">
+              Cómo trabajo
+            </h2>
+            {/* La onda empieza fría, se calienta en cada paso y sale de la pantalla. En el celular baja por la izquierda. */}
+            <div className="relative mt-12 pl-24 lg:mt-6 lg:pt-64 lg:pl-0">
+              <div className="absolute inset-y-0 left-0 w-20 lg:right-[calc(50%-50vw)] lg:bottom-auto lg:h-60 lg:w-auto">
+                <ThermalFigure shape="trail" />
+              </div>
+              <ol className="grid gap-16 py-6 lg:grid-cols-4 lg:gap-10 lg:py-0">
+                {steps.map(({ name, text }) => (
+                  <li key={name}>
+                    <h3 className="display text-[clamp(1.4rem,1.9vw,1.9rem)]">{name}</h3>
+                    <p className="mt-4 max-w-[34ch] text-lg text-ash">{text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
 
           <section
