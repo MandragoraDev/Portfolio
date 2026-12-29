@@ -62,8 +62,8 @@ const SECTIONS = [
     title: "Lo que falta",
     items: [
       {
-        term: "Probar la nube de verdad",
-        text: "La copia en Supabase está programada, pero todavía no la probé con una base de datos real. Por ahora, los datos viven en el dispositivo.",
+        term: "Abrirlo a más gente",
+        text: "Hice Prime para mí, así que los datos viven en el dispositivo. La copia en Supabase está programada, pero todavía no la probé con una base de datos real. Ese es el paso que falta para que otras personas puedan usarlo con su cuenta.",
       },
     ],
   },
@@ -120,6 +120,18 @@ export default function PrimePage() {
           </div>
           <p className="shell mt-4 text-ash">Las capturas usan datos de ejemplo.</p>
         </div>
+
+        <section className="shell pt-24 md:pt-36">
+          <h2 className="sr-only">Por qué lo hice</h2>
+          <p className="max-w-[30ch] text-[clamp(1.75rem,3.6vw,3.25rem)] leading-tight font-medium">
+            Siempre quise una app de tareas a mi estilo. Me gustan mucho los RPG, y siento que la
+            vida se parece a uno.
+          </p>
+          <p className="mt-8 max-w-[52ch] text-lg text-ash">
+            Además, estoy intentando ser constante en el gimnasio y mejorar. Prime también me ayuda
+            con eso.
+          </p>
+        </section>
 
         {SECTIONS.map((section) => (
           <section key={section.title} className="shell pt-24 md:pt-36">
