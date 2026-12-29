@@ -1,55 +1,32 @@
-import Link from "next/link";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { site } from "@/config/site";
+
+const NETWORKS = [
+  { href: site.github, label: "GitHub" },
+  { href: site.linkedin, label: "LinkedIn" },
+  { href: site.instagram, label: "Instagram" },
+  { href: site.tiktok, label: "TikTok" },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-terminal-border bg-terminal-bg">
-      <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <p className="text-sm text-terminal-muted">
-            <span className="text-terminal-green">©</span> {currentYear} Gustavo Villarroel. Todos los derechos reservados.
-          </p>
-          
-          <div className="flex gap-4">
-            <Link
-              href="https://github.com/tuusuario"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-terminal-muted hover:text-terminal-green transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </Link>
-            <Link
-              href="https://linkedin.com/in/tuusuario"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-terminal-muted hover:text-terminal-green transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </Link>
-            <Link
-              href="https://twitter.com/tuusuario"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-terminal-muted hover:text-terminal-green transition-colors"
-              aria-label="Twitter"
-            >
-              <Twitter size={20} />
-            </Link>
-            <Link
-              href="mailto:gustavovillarroel@gmail.com"
-              className="text-terminal-muted hover:text-terminal-green transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={20} />
-            </Link>
-          </div>
-        </div>
-      </div>
+    <footer className="shell flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-8">
+      <p className="text-ash">
+        © {new Date().getFullYear()} {site.name}
+      </p>
+      <ul className="flex flex-wrap gap-x-8 gap-y-3">
+        {NETWORKS.map(({ href, label }) => (
+          <li key={label}>
+            <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+              {label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#inicio" className="link">
+            Volver arriba
+          </a>
+        </li>
+      </ul>
     </footer>
   );
 }

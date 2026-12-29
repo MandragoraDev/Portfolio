@@ -1,26 +1,20 @@
+import type { ThermalShape } from "@/lib/thermal";
+
 export interface Project {
   id: string;
   title: string;
   description: string;
-  longDescription?: string;
-  image: string;
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
-  featured?: boolean;
-}
-
-export interface Experience {
-  id: string;
-  company: string;
-  position: string;
-  period: string;
-  description: string;
-  technologies: string[];
+  /** Captura en `public/`, en proporción 4:3. */
+  image: string;
+  imageAlt: string;
+  /** Figura térmica que cubre la captura. */
+  figure: ThermalShape;
 }
 
 export interface Skill {
   name: string;
-  category: "frontend" | "backend" | "tools" | "other";
-  icon?: string;
+  category: "frontend" | "backend" | "tools";
 }

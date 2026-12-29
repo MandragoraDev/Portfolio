@@ -1,31 +1,22 @@
-import type { Metadata } from "next";
-import { Fira_Code } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Golos_Text, Unbounded } from "next/font/google";
+import { site } from "@/config/site";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
-const firaCode = Fira_Code({ subsets: ["latin"] });
+const golos = Golos_Text({ subsets: ["latin"], variable: "--font-golos" });
+const unbounded = Unbounded({ subsets: ["latin"], variable: "--font-unbounded" });
 
 export const metadata: Metadata = {
-  title: "~/portfolio - Gustavo Villarroel",
-  description: "Desarrollador Full-Stack. Transformo ideas en herramientas útiles, seguras y bien armadas.",
-  keywords: ["desarrollador", "programación", "web development", "portafolio", "full-stack"],
+  title: `${site.name}, desarrollador web`,
+  description: `Desarrollador web en ${site.location}. Aplicaciones con React y Next.js, de la interfaz a la base de datos.`,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#070707" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
-      <body className={firaCode.className}>
-        <div className="flex min-h-screen flex-col bg-terminal-bg">
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </div>
-      </body>
+    <html lang="es" className={`${golos.variable} ${unbounded.variable}`} data-scroll-behavior="smooth">
+      <body className="font-sans leading-relaxed antialiased">{children}</body>
     </html>
   );
 }

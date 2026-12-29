@@ -1,0 +1,332 @@
+/**
+ * Figuras térmicas dibujadas con WebGL.
+ * `band`: franja de la portada. `mass`: mancha de calor sin forma fija. `wave`: onda.
+ */
+export type ThermalShape = "band" | "mass" | "wave";
+
+const SHAPE_ID: Record<ThermalShape, number> = { band: 0, mass: 1, wave: 2 };
+const MAX_PIXELS = 1_600_000;
+const BACKGROUND = "vec3(.027)";
+
+const VERTEX = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+
+const FRAGMENT = `
+precision highp float;
+uniform vec2 uSize;     // tamaño en píxeles
+uniform float uTime;
+uniform float uShape;
+uniform float uSeed;    // cambia en cada visita
+uniform float uGrain;   // tamaño del grano
+uniform float uCool;    // 0 caliente, 1 apagada
+uniform float uReveal;  // 0 figura, 1 imagen de fondo
+uniform vec3 uPointer;  // x, y, fuerza
+uniform vec2 uPulse;    // x, momento de inicio
+
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+vec3 stop(vec3 from,vec3 to,float a,float b,float t){return mix(from,to,smoothstep(a,b,t));}
+
+// Un borde se enfría despacio (azul, violeta) y el otro corta seco.
+vec3 heat(float t){
+  vec3 c=${BACKGROUND};
+  c=stop(c,vec3(.07,.07,.32),0.,.13,t);
+  c=stop(c,vec3(.40,.14,.88),.10,.25,t);
+  c=stop(c,vec3(.92,.20,.13),.23,.38,t);
+  c=stop(c,vec3(.96,.53,.12),.36,.54,t);
+  c=stop(c,vec3(.98,.83,.22),.52,.68,t);
+  c=stop(c,vec3(.98,.95,.80),.66,.80,t);
+  c=stop(c,vec3(.95,.45,.10),.81,.90,t);
+  c=stop(c,vec3(.45,.06,.10),.88,.95,t);
+  return stop(c,${BACKGROUND},.93,1.,t);
+}
+
+float pulseAt(float d){
+  float age=uTime-uPulse.y;
+  if(age<0.||age>4.)return 0.;
+  return .07*sin(d*20.-age*6.)*exp(-age*1.1)*smoothstep(0.,.25,age)*(1.-smoothstep(age*.6,age*.6+.2,d));
+}
+
+float baseCurve(float x,float ratio){
+  float wobble=noise(vec2(x*3.+uSeed,uTime*.12))-.5;
+  if(uShape<.5){
+    float drop=mix(.50,.04,smoothstep(.85,1.25,ratio)); // en vertical no baja, para no tapar el nombre
+    return .31+.05*sin(x*6.5+.4+uTime*.35)+.02*sin(x*13.-uTime*.5)+.05*wobble+drop*smoothstep(.56,1.02,x);
+  }
+  return .53+.11*sin(x*6.3+uSeed+uTime*.4)+.04*sin(x*14.-uTime*.55)+.2*wobble;
+}
+
+float curve(float x,float ratio){
+  float c=baseCurve(x,ratio);
+  bool band=uShape<.5;
+  // Cerca del nombre y del menú la franja apenas se mueve, para que se lean.
+  float delta=uPointer.y-baseCurve(uPointer.x,ratio);
+  float limit=band?mix(.05,.24,smoothstep(.45,.85,uPointer.x))*(1.-.7*smoothstep(.85,1.25,ratio)):.26;
+  if(band&&delta<0.)limit*=.6;
+  float dx=x-uPointer.x;
+  c+=limit*delta/(limit+abs(delta))*exp(-dx*dx/.02)*uPointer.z;
+  float px=x-uPulse.x;
+  return c+pulseAt(sqrt(px*px+.004)-.063)*(band?mix(.35,1.,smoothstep(.45,.85,x))*mix(1.,.4,smoothstep(.85,1.25,ratio)):1.3);
+}
+
+void main(){
+  vec2 p=gl_FragCoord.xy/uSize;p.y=1.-p.y;
+  float ratio=uSize.y/uSize.x,u;
+
+  if(uShape>.5&&uShape<1.5){
+    vec2 q=p*vec2(1.,ratio);
+    vec2 pull=(q-uPointer.xy*vec2(1.,ratio));
+    q-=pull*.35*exp(-dot(pull,pull)/.05)*uPointer.z;
+    // El calor siempre cruza el centro; el contorno y el grosor salen del ruido.
+    float side=uSeed*2.4;
+    vec2 across=vec2(cos(side),sin(side));
+    vec2 r=mat2(.8,.6,-.6,.8)*q*2.1+uSeed;
+    vec2 warp=vec2(noise(r+vec2(uTime*.09,1.7)),noise(r+vec2(8.3,-uTime*.08)))-.5;
+    float drift=(noise(r+warp*1.5+uTime*.05)+noise(mat2(.5,.87,-.87,.5)*r*1.3-warp*1.2+4.7))*.5-.5;
+    float swell=noise(q*1.6+uSeed+vec2(3.1,uTime*.06));
+    float field=dot(q-vec2(.5,.5*ratio),across)+drift*.92;
+    u=.5+field/mix(.5,1.05,swell);
+  }else{
+    float c=curve(p.x,ratio),slope=(curve(p.x+.004,ratio)-curve(p.x-.004,ratio))/.008;
+    float width=uShape<.5?mix(.37,.30,smoothstep(.85,1.25,ratio)):.50;
+    width*=.86+.34*noise(vec2(p.x*2.6-uTime*.1,uSeed+4.));
+    u=(p.y-c)/sqrt(1.+slope*slope*ratio*ratio)/width+.5;
+  }
+
+  vec3 color=u>0.&&u<1.?heat(u):${BACKGROUND};
+  if(uCool>0.&&u>0.&&u<1.){
+    vec3 cold=heat((u<.8?u:(1.-u)*4.)*(1.-uCool));
+    color=mix(color,cold,smoothstep(0.,.25,uCool));
+  }
+
+  float alpha=1.;
+  if(uReveal>0.){
+    vec2 d=(p-uPointer.xy)*vec2(1.,ratio);
+    float edge=length(d)+.22*(noise(p*vec2(4.,4.*ratio)+uSeed+uTime*.2)-.5);
+    float burn=(uReveal*1.75-.12-edge)/.30;
+    if(burn>0.){color=max(color*(1.-smoothstep(0.,.4,burn)),heat(min(burn,.78)));alpha=1.-smoothstep(.66,1.,burn);}
+  }
+
+  float grain=hash(floor(gl_FragCoord.xy/uGrain)+floor(uTime*10.)*.37)-.5;
+  color+=grain*(.05+.13*dot(color,vec3(.33)));
+  gl_FragColor=vec4(clamp(color,0.,1.)*alpha,alpha);
+}`;
+
+const UNIFORMS = [
+  "uSize", "uTime", "uShape", "uSeed", "uGrain", "uCool", "uReveal", "uPointer", "uPulse",
+] as const;
+
+// Copia en JavaScript del ruido del shader, para saber por dónde pasa la onda.
+const fract = (n: number) => n - Math.floor(n);
+function hash(x: number, y: number) {
+  const a = fract(x * 123.34);
+  const b = fract(y * 456.21);
+  const d = a * (a + 45.32) + b * (b + 45.32);
+  return fract((a + d) * (b + d));
+}
+function noise(x: number, y: number) {
+  const ease = (f: number) => f * f * f * (f * (f * 6 - 15) + 10);
+  const i = Math.floor(x);
+  const j = Math.floor(y);
+  const u = ease(x - i);
+  const v = ease(y - j);
+  const top = hash(i, j) * (1 - u) + hash(i + 1, j) * u;
+  const bottom = hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u;
+  return top * (1 - v) + bottom * v;
+}
+function smoothstep(a: number, b: number, n: number) {
+  const t = Math.min(1, Math.max(0, (n - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
+export interface Thermal {
+  /** Posición del cursor dentro del lienzo, de 0 a 1. */
+  point(x: number, y: number): void;
+  release(): void;
+  pulse(x?: number): void;
+  cool(amount: number): void;
+  reveal(open: boolean): void;
+  /** Altura del borde superior de la onda en `x`, de 0 a 1. Solo para `wave`. */
+  crest(x: number): number;
+  setPaused(paused: boolean): void;
+  setVisible(visible: boolean): void;
+  destroy(): void;
+}
+
+/** Devuelve `null` si el navegador no puede dibujar la figura. */
+export function createThermal(
+  canvas: HTMLCanvasElement,
+  shape: ThermalShape,
+  onLost: () => void,
+): Thermal | null {
+  const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: true });
+  if (!gl) return null;
+
+  const program = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.bindAttribLocation(program, 0, "a");
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error("Figura térmica:", gl.getProgramInfoLog(program));
+    return null;
+  }
+
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+  const at = Object.fromEntries(
+    UNIFORMS.map((name) => [name, gl.getUniformLocation(program, name)]),
+  ) as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
+
+  const seed = Math.random() * 20;
+  const pointer = [0.5, 0.5, 0];
+  const target = [0.5, 0.5, 0];
+  let pulse = [0.5, -100];
+  let time = 2;
+  let cool = 0;
+  let open = 0;
+  let openTarget = 0;
+  let paused = false;
+  let visible = false;
+  let last = 0;
+  let frame = 0;
+
+  function draw(dt: number) {
+    if (!gl || !canvas.clientWidth) return;
+    let scale = Math.min(window.devicePixelRatio || 1, 1.5);
+    scale = Math.min(scale, Math.sqrt(MAX_PIXELS / (canvas.clientWidth * canvas.clientHeight)));
+    const width = Math.round(canvas.clientWidth * scale);
+    const height = Math.round(canvas.clientHeight * scale);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+    }
+
+    const follow = Math.min(1, dt * 5);
+    for (let i = 0; i < 3; i++) pointer[i] += (target[i] - pointer[i]) * follow;
+    open += (openTarget - open) * Math.min(1, dt * 3.2);
+    if (Math.abs(openTarget - open) < 0.004) open = openTarget;
+
+    gl.uniform2f(at.uSize, width, height);
+    gl.uniform1f(at.uTime, time);
+    gl.uniform1f(at.uShape, SHAPE_ID[shape]);
+    gl.uniform1f(at.uSeed, seed);
+    gl.uniform1f(at.uGrain, Math.max(1, scale));
+    gl.uniform1f(at.uCool, cool);
+    gl.uniform1f(at.uReveal, open);
+    gl.uniform3f(at.uPointer, pointer[0], pointer[1], pointer[2]);
+    gl.uniform2f(at.uPulse, pulse[0], pulse[1]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  /** Equivale a `curve` del shader para la forma `wave`. */
+  function waveAt(x: number) {
+    const base = (n: number) =>
+      0.53 + 0.11 * Math.sin(n * 6.3 + seed + time * 0.4) + 0.04 * Math.sin(n * 14 - time * 0.55) +
+      0.2 * (noise(n * 3 + seed, time * 0.12) - 0.5);
+    const delta = pointer[1] - base(pointer[0]);
+    const near = Math.exp(-((x - pointer[0]) ** 2) / 0.02) * pointer[2];
+    const age = time - pulse[1];
+    const d = Math.sqrt((x - pulse[0]) ** 2 + 0.004) - 0.063;
+    const ripple =
+      age < 0 || age > 4
+        ? 0
+        : 0.07 * Math.sin(d * 20 - age * 6) * Math.exp(-age * 1.1) * smoothstep(0, 0.25, age) *
+          (1 - smoothstep(age * 0.6, age * 0.6 + 0.2, d));
+    return base(x) + ((0.26 * delta) / (0.26 + Math.abs(delta))) * near + ripple * 1.3;
+  }
+
+  function loop(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    time += dt;
+    draw(dt);
+    frame = requestAnimationFrame(loop);
+  }
+
+  function update() {
+    cancelAnimationFrame(frame);
+    if (!visible) return;
+    if (paused) return draw(1);
+    last = performance.now();
+    frame = requestAnimationFrame(loop);
+  }
+
+  /** Con el movimiento en pausa se dibuja un solo cuadro, ya en su estado final. */
+  const still = () => {
+    if (paused && visible) draw(1);
+  };
+
+  const resize = new ResizeObserver(still);
+  resize.observe(canvas);
+  const lost = () => {
+    cancelAnimationFrame(frame);
+    onLost();
+  };
+  canvas.addEventListener("webglcontextlost", lost);
+
+  return {
+    point(x, y) {
+      if (target[2] === 0 && pointer[2] < 0.05 && open < 0.05) {
+        pointer[0] = x;
+        pointer[1] = y;
+      }
+      target[0] = x;
+      target[1] = y;
+      target[2] = paused ? 0 : 1;
+    },
+    release() {
+      target[2] = 0;
+    },
+    pulse(x = 0.5) {
+      if (!paused) pulse = [x, time];
+    },
+    cool(amount) {
+      cool = Math.min(1, Math.max(0, amount));
+      still();
+    },
+    reveal(value) {
+      openTarget = value ? 1 : 0;
+      still();
+    },
+    crest(x) {
+      const ratio = canvas.clientHeight / (canvas.clientWidth || 1);
+      const slope = ((waveAt(x + 0.004) - waveAt(x - 0.004)) / 0.008) * ratio;
+      const width = 0.5 * (0.86 + 0.34 * noise(x * 2.6 - time * 0.1, seed + 4));
+      return waveAt(x) - 0.38 * width * Math.sqrt(1 + slope * slope);
+    },
+    setPaused(value) {
+      paused = value;
+      if (paused) target[2] = 0;
+      update();
+    },
+    setVisible(value) {
+      visible = value;
+      update();
+    },
+    destroy() {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      canvas.removeEventListener("webglcontextlost", lost);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    },
+  };
+}

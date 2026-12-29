@@ -1,173 +1,41 @@
-# 🚀 Portafolio Profesional
+# Portfolio de Gustavo Villarroel
 
-Un portafolio moderno y profesional construido con Next.js 15, TypeScript y Tailwind CSS. Diseñado para mostrar proyectos, habilidades y experiencia de desarrollo.
+Sitio personal de una sola página: proyectos, presentación y formulario de contacto, con figuras térmicas
+interactivas dibujadas en WebGL.
 
-## ✨ Características
+**Demo:** https://portfolio-alpha-ivory-54.vercel.app
 
-- ⚡ **Next.js 15** con App Router y Turbopack
-- 🎨 **Tailwind CSS** para estilos modernos y responsivos
-- 🎭 **Framer Motion** para animaciones fluidas
-- 🧩 **Shadcn/ui** componentes accesibles y customizables
-- 📱 **Diseño Responsive** optimizado para todos los dispositivos
-- 🎯 **TypeScript** para código tipo-seguro
-- 🌐 **SEO optimizado** con metadata correcta
+Next.js (App Router) · TypeScript · Tailwind CSS 4 · Resend
 
-## 📄 Páginas Incluidas
-
-1. **Inicio** - Hero section, proyectos destacados, tecnologías y CTA
-2. **Proyectos** - Grid completo de todos tus proyectos
-3. **Sobre mí** - Biografía, habilidades y experiencia
-4. **Contacto** - Formulario de contacto e información
-
-## 🚀 Inicio Rápido
-
-### Requisitos Previos
-
-- Node.js 18.17 o superior
-- npm, pnpm, yarn o bun
-
-### Instalación
+## Desarrollo
 
 ```bash
-# Clonar el repositorio (si aplica)
-git clone <tu-repo>
-
-# Navegar al directorio
-cd portafolio
-
-# Instalar dependencias
 npm install
-
-# Iniciar servidor de desarrollo
-npm run dev
-```
-
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
-
-## 🛠️ Stack Tecnológico
-
-- **Framework:** Next.js 15 (App Router)
-- **Lenguaje:** TypeScript
-- **Estilos:** Tailwind CSS
-- **Animaciones:** Framer Motion
-- **Componentes:** Shadcn/ui
-- **Iconos:** Lucide React
-- **Fuentes:** Inter (Google Fonts)
-
-## 📝 Personalización
-
-### 1. Información Personal
-
-Edita los siguientes archivos con tu información:
-
-- `src/app/layout.tsx` - Metadata del sitio (título, descripción)
-- `src/components/Navbar.tsx` - Tu nombre en el navbar
-- `src/components/Footer.tsx` - Enlaces a redes sociales
-- `src/app/page.tsx` - Información del hero section
-
-### 2. Proyectos
-
-Agrega tus proyectos en `src/data/projects.ts`:
-
-```typescript
-{
-  id: "1",
-  title: "Nombre del Proyecto",
-  description: "Descripción breve",
-  longDescription: "Descripción detallada",
-  image: "/projects/tu-proyecto.jpg",
-  tags: ["React", "Node.js", "MongoDB"],
-  githubUrl: "https://github.com/tu-usuario/proyecto",
-  liveUrl: "https://tu-proyecto.com",
-  featured: true,
-}
-```
-
-### 3. Habilidades
-
-Actualiza tus habilidades en `src/data/skills.ts`:
-
-```typescript
-{ name: "Tu Tecnología", category: "frontend" | "backend" | "tools" }
-```
-
-### 4. Imágenes
-
-Coloca las imágenes de tus proyectos en `public/projects/`
-
-### 5. Redes Sociales
-
-Actualiza los enlaces en:
-- `src/components/Footer.tsx`
-- `src/app/page.tsx`
-- `src/app/contacto/page.tsx`
-
-## 📦 Scripts Disponibles
-
-```bash
-# Desarrollo
-npm run dev
-
-# Compilar para producción
-npm run build
-
-# Iniciar producción
-npm start
-
-# Linter
+npm run dev      # http://localhost:3000
 npm run lint
+npm run build
 ```
 
-## 🚀 Despliegue
+## Editar el contenido
 
-### Vercel (Recomendado)
+| Qué | Dónde |
+| --- | --- |
+| Correo, ubicación, marca y redes | `src/config/site.ts` |
+| Proyectos | `src/data/projects.ts` (capturas 4:3 en `public/projects`) |
+| Habilidades de «Sobre mí» | `src/data/skills.ts` |
 
-1. Push tu código a GitHub
-2. Conecta tu repositorio en [Vercel](https://vercel.com)
-3. Despliega con un click
+## Figuras térmicas
 
-### Otros Proveedores
+`src/lib/thermal.ts` contiene el shader y su ciclo de vida; `src/components/ThermalFigure.tsx` lo conecta con el cursor,
+el teclado y el desplazamiento. Solo se animan mientras están en pantalla y respetan «reducir movimiento». Sin WebGL, los
+proyectos muestran directamente su captura.
 
-También puedes desplegar en:
-- Netlify
-- Railway
-- Render
-- AWS Amplify
+## Formulario de contacto
 
-## 📱 Responsive Design
+`POST /api/contact` valida el mensaje y lo envía por correo con [Resend](https://resend.com). Copia `.env.example` a
+`.env.local` y, en producción, define las mismas variables en Vercel:
 
-El portafolio está optimizado para:
-- 📱 Móviles (< 768px)
-- 📱 Tablets (768px - 1024px)
-- 💻 Desktop (> 1024px)
-
-## 🎨 Temas
-
-El portafolio utiliza las variables CSS de Shadcn/ui para fácil personalización de colores. Edita `src/app/globals.css` para cambiar la paleta de colores.
-
-## 🤝 Contribuir
-
-Si encuentras algún problema o tienes sugerencias:
-
-1. Crea un issue
-2. Fork el proyecto
-3. Crea tu feature branch (`git checkout -b feature/AmazingFeature`)
-4. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-5. Push al branch (`git push origin feature/AmazingFeature`)
-6. Abre un Pull Request
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
-
-## 🙏 Agradecimientos
-
-- [Next.js](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Shadcn/ui](https://ui.shadcn.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Lucide Icons](https://lucide.dev/)
-
----
-
-Hecho con ❤️ por [Tu Nombre]
+- `RESEND_API_KEY` (obligatoria). Sin ella, el formulario avisa que no pudo enviar y muestra el correo directo.
+- `CONTACT_TO_EMAIL` (opcional): destinatario. Por defecto, el correo de `src/config/site.ts`.
+- `CONTACT_FROM_EMAIL` (opcional): remitente con un dominio verificado. Sin ella se usa `onboarding@resend.dev`, que
+  solo entrega al correo dueño de la cuenta de Resend.
