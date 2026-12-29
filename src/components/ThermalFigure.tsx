@@ -13,6 +13,8 @@ interface ThermalFigureProps {
   cools?: boolean;
   /** Cada vez que cambia, una onda recorre la figura. */
   pulseKey?: number;
+  /** Entrega la figura ya creada, o `null` cuando se destruye. */
+  onReady?: (thermal: Thermal | null) => void;
 }
 
 /** Figura decorativa. Reacciona al cursor dentro del ancestro con `data-thermal-zone`. */
@@ -22,6 +24,7 @@ export default function ThermalFigure({
   reveals = false,
   cools = false,
   pulseKey = 0,
+  onReady,
 }: ThermalFigureProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const thermalRef = useRef<Thermal | null>(null);
@@ -36,6 +39,7 @@ export default function ThermalFigure({
     const thermal = createThermal(canvas, shape, hide);
     if (!thermal) return hide();
     thermalRef.current = thermal;
+    onReady?.(thermal);
 
     const zone = canvas.closest<HTMLElement>("[data-thermal-zone]") ?? canvas;
     const listeners = new AbortController();
@@ -90,12 +94,13 @@ export default function ThermalFigure({
       observer.disconnect();
       thermal.destroy();
       thermalRef.current = null;
+      onReady?.(null);
     };
-  }, [shape, reveals, cools]);
+  }, [shape, reveals, cools, onReady]);
 
   useEffect(() => {
     thermalRef.current?.setPaused(paused);
-  }, [paused, shape, reveals, cools]);
+  }, [paused, shape, reveals, cools, onReady]);
 
   useEffect(() => {
     if (pulseKey > 0) thermalRef.current?.pulse();

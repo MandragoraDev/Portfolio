@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Mandragora from "@/components/Mandragora";
 import ThermalFigure from "@/components/ThermalFigure";
 import { site } from "@/config/site";
 import { CONTACT_LIMITS } from "@/lib/contact";
+import type { Thermal } from "@/lib/thermal";
 
 const EMPTY = { name: "", email: "", subject: "", message: "" };
 
@@ -20,6 +22,7 @@ export default function ContactForm() {
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [sentCount, setSentCount] = useState(0);
+  const [wave, setWave] = useState<Thermal | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -115,8 +118,12 @@ export default function ContactForm() {
         </form>
       </div>
 
-      <div className="mt-16 h-[clamp(14rem,34vw,30rem)]">
-        <ThermalFigure shape="wave" pulseKey={sentCount} />
+      <div className="relative mt-24 h-[clamp(14rem,34vw,30rem)]">
+        <ThermalFigure shape="wave" pulseKey={sentCount} onReady={setWave} />
+        {/* Sorpresa: el pingüino sale a saludar cuando el mensaje se envía. */}
+        {sentCount > 0 && (
+          <Mandragora key={sentCount} wave={wave} className="absolute top-0 left-[62%] w-30 md:w-40" />
+        )}
       </div>
     </div>
   );

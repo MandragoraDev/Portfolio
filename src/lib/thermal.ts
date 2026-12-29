@@ -55,7 +55,7 @@ float baseCurve(float x,float ratio){
     float drop=mix(.50,.04,smoothstep(.85,1.25,ratio)); // en vertical no baja, para no tapar el nombre
     return .31+.05*sin(x*6.5+.4+uTime*.35)+.02*sin(x*13.-uTime*.5)+.05*wobble+drop*smoothstep(.56,1.02,x);
   }
-  return .5+.15*sin(x*6.3+uSeed+uTime*.4)+.05*sin(x*14.-uTime*.55)+.26*wobble;
+  return .53+.11*sin(x*6.3+uSeed+uTime*.4)+.04*sin(x*14.-uTime*.55)+.2*wobble;
 }
 
 float curve(float x,float ratio){
@@ -118,6 +118,29 @@ const UNIFORMS = [
   "uSize", "uTime", "uShape", "uSeed", "uGrain", "uCool", "uReveal", "uPointer", "uPulse",
 ] as const;
 
+// Copia en JavaScript del ruido del shader, para saber por dónde pasa la onda.
+const fract = (n: number) => n - Math.floor(n);
+function hash(x: number, y: number) {
+  const a = fract(x * 123.34);
+  const b = fract(y * 456.21);
+  const d = a * (a + 45.32) + b * (b + 45.32);
+  return fract((a + d) * (b + d));
+}
+function noise(x: number, y: number) {
+  const ease = (f: number) => f * f * f * (f * (f * 6 - 15) + 10);
+  const i = Math.floor(x);
+  const j = Math.floor(y);
+  const u = ease(x - i);
+  const v = ease(y - j);
+  const top = hash(i, j) * (1 - u) + hash(i + 1, j) * u;
+  const bottom = hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u;
+  return top * (1 - v) + bottom * v;
+}
+function smoothstep(a: number, b: number, n: number) {
+  const t = Math.min(1, Math.max(0, (n - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
 export interface Thermal {
   /** Posición del cursor dentro del lienzo, de 0 a 1. */
   point(x: number, y: number): void;
@@ -125,6 +148,8 @@ export interface Thermal {
   pulse(x?: number): void;
   cool(amount: number): void;
   reveal(open: boolean): void;
+  /** Altura del borde superior de la onda en `x`, de 0 a 1. Solo para `wave`. */
+  crest(x: number): number;
   setPaused(paused: boolean): void;
   setVisible(visible: boolean): void;
   destroy(): void;
@@ -211,6 +236,23 @@ export function createThermal(
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
+  /** Equivale a `curve` del shader para la forma `wave`. */
+  function waveAt(x: number) {
+    const base = (n: number) =>
+      0.53 + 0.11 * Math.sin(n * 6.3 + seed + time * 0.4) + 0.04 * Math.sin(n * 14 - time * 0.55) +
+      0.2 * (noise(n * 3 + seed, time * 0.12) - 0.5);
+    const delta = pointer[1] - base(pointer[0]);
+    const near = Math.exp(-((x - pointer[0]) ** 2) / 0.02) * pointer[2];
+    const age = time - pulse[1];
+    const d = Math.sqrt((x - pulse[0]) ** 2 + 0.004) - 0.063;
+    const ripple =
+      age < 0 || age > 4
+        ? 0
+        : 0.07 * Math.sin(d * 20 - age * 6) * Math.exp(-age * 1.1) * smoothstep(0, 0.25, age) *
+          (1 - smoothstep(age * 0.6, age * 0.6 + 0.2, d));
+    return base(x) + ((0.26 * delta) / (0.26 + Math.abs(delta))) * near + ripple * 1.3;
+  }
+
   function loop(now: number) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -263,6 +305,12 @@ export function createThermal(
     reveal(value) {
       openTarget = value ? 1 : 0;
       still();
+    },
+    crest(x) {
+      const ratio = canvas.clientHeight / (canvas.clientWidth || 1);
+      const slope = ((waveAt(x + 0.004) - waveAt(x - 0.004)) / 0.008) * ratio;
+      const width = 0.5 * (0.86 + 0.34 * noise(x * 2.6 - time * 0.1, seed + 4));
+      return waveAt(x) - 0.38 * width * Math.sqrt(1 + slope * slope);
     },
     setPaused(value) {
       paused = value;

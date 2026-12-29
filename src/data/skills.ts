@@ -14,6 +14,7 @@ export const skills: Skill[] = [
   { name: "PostgreSQL", category: "backend" },
   
   // Tools
+  { name: "Linux", category: "tools" },
   { name: "Git", category: "tools" },
   { name: "Docker", category: "tools" },
   { name: "VS Code", category: "tools" },

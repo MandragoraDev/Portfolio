@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
+import Mandragora from "@/components/Mandragora";
 import MotionToggle from "@/components/MotionToggle";
 import Navbar from "@/components/Navbar";
 import ProjectRow from "@/components/ProjectRow";
@@ -79,6 +80,30 @@ export default function Home() {
               className="object-cover object-[50%_60%]"
             />
           </div>
+        </section>
+
+        <section
+          aria-labelledby="mandragora"
+          className="shell grid items-center gap-10 pt-28 sm:grid-cols-[1.4fr_1fr] md:gap-20 md:pt-40"
+        >
+          <div>
+            <h2 id="mandragora" className="display max-w-[14ch] text-[clamp(1.75rem,3.6vw,3.25rem)]">
+              También soy este pingüino
+            </h2>
+            <p className="mt-6 max-w-[46ch] text-lg text-ash">
+              En {site.brand} cuento lo que construyo, con menos traje y más bufanda. Y sí, es un
+              pingüino porque me encanta Linux.
+            </p>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link mt-6 inline-block text-lg"
+            >
+              Ver Instagram
+            </a>
+          </div>
+          <Mandragora className="w-60 justify-self-center lg:w-80" />
         </section>
 
         <section id="contacto" className="pt-28 md:pt-40">
