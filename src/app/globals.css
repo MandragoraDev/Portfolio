@@ -61,3 +61,20 @@
     text-decoration-color: currentColor;
   }
 }
+
+/*
+ * Mancha de calor muy tenue detrás del contenido. Cada una va en su propia capa
+ * para que el navegador no la vuelva a dibujar cuando se mueven las figuras.
+ * El grano evita que el degradado se vea en franjas.
+ */
+@utility glow {
+  position: absolute;
+  z-index: -1;
+  width: 44vw;
+  min-width: 22rem;
+  height: 72rem;
+  pointer-events: none;
+  will-change: transform;
+  background: url("/grain.png") var(--glow);
+  mask-image: radial-gradient(100% 50% at var(--glow-side) center, #000, transparent);
+}
