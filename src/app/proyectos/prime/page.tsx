@@ -49,10 +49,6 @@ const SECTIONS = [
         text: "Registrar una serie no puede depender de la señal del gimnasio. Prime lee y guarda todo en el dispositivo, y cada cambio queda en una cola para subirlo cuando haya conexión.",
       },
       {
-        term: "Ante la duda, pregunta",
-        text: "Si el celular y la cuenta ya tienen datos, la sincronización se detiene y me deja elegir entre combinarlos o usar los de la cuenta. No borra nada sin avisar.",
-      },
-      {
         term: "Los niveles se calculan",
         text: "Cada punto de experiencia queda anotado en un historial, y el nivel sale de sumarlo. Si corrijo un entreno viejo, la experiencia se corrige con él.",
       },
