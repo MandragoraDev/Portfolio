@@ -94,14 +94,14 @@ export default function Home() {
               En {site.brand} cuento lo que construyo, con menos traje y más bufanda. Y sí, es un
               pingüino porque me encanta Linux.
             </p>
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link mt-6 inline-block text-lg"
-            >
-              Ver Instagram
-            </a>
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-lg">
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="link">
+                Instagram
+              </a>
+              <a href={site.tiktok} target="_blank" rel="noopener noreferrer" className="link">
+                TikTok
+              </a>
+            </div>
           </div>
           <Mandragora className="w-60 justify-self-center lg:w-80" />
         </section>

@@ -4,6 +4,7 @@ const NETWORKS = [
   { href: site.github, label: "GitHub" },
   { href: site.linkedin, label: "LinkedIn" },
   { href: site.instagram, label: "Instagram" },
+  { href: site.tiktok, label: "TikTok" },
 ];
 
 export default function Footer() {
