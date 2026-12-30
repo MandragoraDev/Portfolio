@@ -94,8 +94,8 @@ export default function Home() {
                   Soy ingeniero de sistemas, desarrollador full stack y AI engineer.
                 </p>
                 <p className="mt-5 max-w-[50ch] text-lg text-ash">
-                  Diseño y desarrollo webs, sistemas a medida y soluciones de IA que le ahorran trabajo
-                  a tu negocio.
+                  Diseño y desarrollo webs, sistemas a medida y automatizaciones con IA que te ahorran
+                  trabajo, tiempo y dinero.
                 </p>
                 <Link
                   href="/#contacto"
