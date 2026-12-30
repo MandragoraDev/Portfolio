@@ -38,13 +38,12 @@ export default function Mandragora({ className = "", wave }: MandragoraProps) {
 
     const listeners = new AbortController();
     const { signal } = listeners;
-    const place = (event: PointerEvent) => {
-      const box = canvas.getBoundingClientRect();
-      return [(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height] as const;
-    };
+    // `offsetX` y `offsetY` valen también cuando el lienzo está girado.
+    const place = (event: MouseEvent) =>
+      [event.offsetX / canvas.clientWidth, event.offsetY / canvas.clientHeight] as const;
     canvas.addEventListener("pointermove", (event) => penguin.point(...place(event)), { signal });
     canvas.addEventListener("pointerleave", () => penguin.release(), { signal });
-    canvas.addEventListener("click", (event) => penguin.burst(...place(event as PointerEvent)), { signal });
+    canvas.addEventListener("click", (event) => penguin.burst(...place(event)), { signal });
 
     const observer = new IntersectionObserver(([entry]) => penguin.setVisible(entry.isIntersecting));
     observer.observe(canvas);
