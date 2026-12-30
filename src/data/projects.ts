@@ -33,10 +33,10 @@ const business: Project[] = [
 const explorations: Project[] = [
   {
     id: "bolivia-viva",
-    title: "Bolivia viva",
+    title: "Wasiy",
     kind: "Proyecto personal",
     description:
-      "Un vuelo nocturno sobre el relieve real de Bolivia, de la selva del Madidi al Salar de Uyuni. Si ahora llueve en un lugar, ahí también llueve. Mi pingüino está escondido en el camino.",
+      "«Mi casa», en quechua: un vuelo nocturno sobre el relieve real de Bolivia, de la selva del Madidi al Salar de Uyuni. Si ahora llueve en un lugar, ahí también llueve. Mi pingüino está escondido en el camino.",
     tags: ["TypeScript", "Three.js", "WebGL", "Vite"],
     liveUrl: "https://bolivia.mandragoradev.com",
     liveLabel: "Empezar el vuelo",
