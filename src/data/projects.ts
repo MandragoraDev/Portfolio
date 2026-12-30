@@ -2,6 +2,20 @@ import type { Project, ProjectGroup } from "@/types";
 
 const business: Project[] = [
   {
+    id: "esquina-bajo",
+    title: "Esquina Bajo",
+    kind: "Proyecto personal",
+    description:
+      "Próximamente, mi propia marca de ropa urbana, inspirada en los micros de Cochabamba. Diseñé y desarrollé la tienda completa: catálogo, pedidos por WhatsApp y control de stock.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL"],
+    githubUrl: "https://github.com/MandragoraDev/esquina-bajo",
+    liveUrl: "https://esquina-bajo.mandragoradev.com",
+    liveLabel: "Ver la tienda",
+    image: "/projects/esquina-bajo.webp",
+    imageAlt: "Tres pantallas de Esquina Bajo en el celular: portada con un micro, un canguro rojo y los pedidos por confirmar",
+    figure: "wave",
+  },
+  {
     id: "pretty-please",
     title: "Pretty Please",
     kind: "Demo",
