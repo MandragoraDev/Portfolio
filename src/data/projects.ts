@@ -24,8 +24,8 @@ const business: Project[] = [
     githubUrl: "https://github.com/MandragoraDev/retama-spa",
     liveUrl: "https://mandragoradev.github.io/retama-spa/",
     liveLabel: "Abrir demo",
-    image: "/projects/retama-spa.webp",
-    imageAlt: "Pantalla de entrada de Retama Spa para la clienta",
+    image: "/projects/retama-pantallas.webp",
+    imageAlt: "Tres pantallas de Retama Spa en el celular: inicio de la clienta, tarjeta de sellos y agenda de la dueña",
     figure: "wave",
   },
 ];
