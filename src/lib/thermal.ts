@@ -398,6 +398,7 @@ export function createThermal(
       canvas.removeEventListener("webglcontextlost", lost);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
+      gl.getExtension("WEBGL_lose_context")?.loseContext(); // libera el lugar sin esperar al navegador
     },
   };
 }
