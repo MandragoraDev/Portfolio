@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import Doghouse from "@/components/Doghouse";
 import Footer from "@/components/Footer";
 import Mandragora from "@/components/Mandragora";
 import MotionToggle from "@/components/MotionToggle";
@@ -109,11 +110,11 @@ export default function Home() {
                 </div>
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <Image
-                    src="/gusblackwhite.png"
-                    alt={`Retrato de ${site.name}`}
+                    src="/gustavo.webp"
+                    alt={`${site.name}, de noche, sentado en la ventana de una camioneta`}
                     fill
                     sizes="(min-width: 768px) 28rem, 100vw"
-                    className="object-cover object-[50%_60%]"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -177,6 +178,24 @@ export default function Home() {
               </div>
             </div>
             <Mandragora className="w-60 justify-self-center lg:w-80" />
+          </section>
+
+          <section
+            aria-labelledby="snoopy"
+            className="shell grid items-center gap-10 pt-24 sm:grid-cols-[1fr_1.4fr] md:gap-20 md:pt-28"
+          >
+            <div className="sm:order-last">
+              <h2 id="snoopy" className="display text-[clamp(1.75rem,3.6vw,3.25rem)]">
+                Dato importante:
+                <br />
+                soy fan de Snoopy
+              </h2>
+              <p className="mt-6 max-w-[46ch] text-lg text-ash">
+                De él aprendí que las buenas ideas se piensan echado en el techo. El pingüino ya
+                tomó nota.
+              </p>
+            </div>
+            <Doghouse className="w-60 justify-self-center lg:w-80" />
           </section>
 
           <section id="contacto" className="pt-28 md:pt-40">
