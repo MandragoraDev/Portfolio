@@ -1,6 +1,6 @@
 /**
  * Figuras térmicas dibujadas con WebGL.
- * `band`: franja de la portada. `mass`: mancha de calor sin forma fija. `wave`: onda.
+ * `band`: franja de la portada; cerca del cursor se vuelve un tejido de aguayo. `mass`: mancha de calor sin forma fija. `wave`: onda.
  * `halo`: calor que sale de un rectángulo centrado, para poner detrás de una foto.
  * `trail`: onda que empieza fría y termina caliente; va en la dirección más larga del lienzo.
  */
@@ -73,9 +73,45 @@ float curve(float x,float ratio){
   return c+pulseAt(sqrt(px*px+.004)-.063)*(band?mix(.35,1.,smoothstep(.45,.85,x))*mix(1.,.4,smoothstep(.85,1.25,ratio)):1.3);
 }
 
+// Cuánto se ha tejido en este punto: alrededor del cursor y una pasada al entrar.
+float wovenAt(vec2 p,float ratio){
+  float tall=smoothstep(.85,1.25,ratio);
+  float near=1.-smoothstep(.35,1.,length((p-uPointer.xy)*vec2(1.,ratio))/mix(.21,.40,tall));
+  float pass=(p.x-(uTime-3.)*.42)/mix(.13,.22,tall);
+  return max(near*uPointer.z,exp(-pass*pass)*step(uTime,8.));
+}
+
+// Aguayo: franjas de hilos con zigzags y rombos escalonados. 'u' cruza la franja y 'across' es lo mismo sin dividir.
+vec3 aguayo(vec3 color,vec2 p,float u,float across,float slope,float ratio,float woven){
+  const float ROWS=44.;
+  // Largo recorrido sobre la franja, para que los motivos no se estiren en la bajada.
+  float along=across*ratio*slope*ratio/sqrt(1.+slope*slope*ratio*ratio),drop=mix(.50,.04,smoothstep(.85,1.25,ratio));
+  for(int i=0;i<12;i++){
+    float x=p.x*(float(i)+.5)/12.,k=clamp((x-.56)/.46,0.,1.);
+    float s=(.325*cos(x*6.5+.4)+drop*6.*k*(1.-k)/.46)*ratio;
+    along+=sqrt(1.+s*s)*p.x/12.;
+  }
+  vec2 cell=vec2(along*ROWS/(mix(.37,.30,smoothstep(.85,1.25,ratio))*ratio),u*ROWS),id=floor(cell),f=fract(cell);
+  float col=id.x,row=id.y;
+  vec3 thread=heat((row+.5)/ROWS);
+  if(row>6.5&&row<11.5&&abs(abs(mod(col,8.)-4.)-(row-7.))<.5)thread=vec3(.98,.83,.22);
+  if(row>14.5&&row<27.5){
+    float k=abs(mod(col,14.)-7.)+abs(row-21.);
+    if(k>4.5&&k<7.5)thread=vec3(.36,.12,.80);
+    else if(k<1.5)thread=vec3(.98,.95,.80);
+    else if(k<3.5)thread=vec3(.45,.06,.10);
+  }
+  if(row>29.5&&row<34.5&&abs(mod(col,10.)-5.)<row-29.)thread=vec3(.92,.20,.13);
+  if(abs(row-13.)<.5||abs(row-28.)<.5)thread=vec3(.07,.05,.20);
+  // Cada puntada es un hilo en diagonal con sombra a los lados.
+  float stitch=abs(fract(f.y+(mod(col,2.)<1.?f.x:1.-f.x)*.5)-.5)*2.;
+  thread*=.72+.36*(1.-stitch)*smoothstep(0.,.2,min(f.x,1.-f.x));
+  return mix(color,thread,smoothstep(0.,.22,woven-.08-.55*hash(id+.5)));
+}
+
 void main(){
   vec2 p=gl_FragCoord.xy/uSize;p.y=1.-p.y;
-  float ratio=uSize.y/uSize.x,u;
+  float ratio=uSize.y/uSize.x,u,across=0.;
 
   if(uShape>3.5){
     // En vertical se intercambian los ejes: s.x avanza y s.y la cruza.
@@ -118,10 +154,19 @@ void main(){
     float c=curve(p.x,ratio),slope=(curve(p.x+.004,ratio)-curve(p.x-.004,ratio))/.008;
     float width=uShape<.5?mix(.37,.30,smoothstep(.85,1.25,ratio)):.50;
     width*=.86+.34*noise(vec2(p.x*2.6-uTime*.1,uSeed+4.));
-    u=(p.y-c)/sqrt(1.+slope*slope*ratio*ratio)/width+.5;
+    across=p.y-c;
+    u=across/sqrt(1.+slope*slope*ratio*ratio)/width+.5;
   }
 
   vec3 color=u>0.&&u<1.?heat(u):${BACKGROUND};
+  if(uShape<.5&&u>0.&&u<1.){
+    float woven=wovenAt(p,ratio)*(1.-uCool);
+    if(woven>.08){
+      // Inclinación promedio y, en vertical, más suave: si no, los motivos se abren en abanico en las curvas.
+      float tilt=(curve(p.x+.07,ratio)-curve(p.x-.07,ratio))/.14*mix(1.,.45,smoothstep(.85,1.25,ratio));
+      color=aguayo(color,p,u,across,tilt,ratio,woven);
+    }
+  }
   if(uCool>0.&&u>0.&&u<1.){
     vec3 cold=heat((u<.8?u:(1.-u)*4.)*(1.-uCool));
     color=mix(color,cold,smoothstep(0.,.25,uCool));
