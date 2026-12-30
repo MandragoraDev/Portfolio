@@ -50,12 +50,12 @@ const explorations: Project[] = [
     title: "Wasiy",
     kind: "Proyecto personal",
     description:
-      "«Mi casa», en quechua: un vuelo nocturno sobre el relieve real de Bolivia, de la selva del Madidi al Salar de Uyuni. Si ahora llueve en un lugar, ahí también llueve. Mi pingüino está escondido en el camino.",
+      "«Mi casa», en quechua: un vuelo sobre el relieve real de Bolivia que sale de noche y llega al Salar de Uyuni cuando amanece. Si ahora llueve en un lugar, ahí también llueve. Mi pingüino está escondido en el camino.",
     tags: ["TypeScript", "Three.js", "WebGL", "Vite"],
     liveUrl: "https://bolivia.mandragoradev.com",
     liveLabel: "Empezar el vuelo",
-    image: "/projects/bolivia-viva.webp",
-    imageAlt: "Salar de Uyuni al atardecer: el cielo, las montañas y un pingüino con bufanda se reflejan en el agua",
+    image: "/projects/wasiy.webp",
+    imageAlt: "Salar de Uyuni al amanecer: el cielo, las montañas y un pingüino con bufanda se reflejan en el agua",
     figure: "wave",
   },
   {
