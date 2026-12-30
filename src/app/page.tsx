@@ -62,7 +62,8 @@ export default function Home() {
                   <p className="max-w-[44ch] text-lg text-ash">{intro}</p>
                 </div>
                 <ProjectRow project={first} />
-                {rest.length > 0 && (
+                {rest.length === 1 && <ProjectRow project={rest[0]} />}
+                {rest.length > 1 && (
                   <div className="grid md:grid-cols-2 md:gap-x-14 md:gap-y-20 md:border-t md:border-line md:pt-12">
                     {rest.map((project) => (
                       <ProjectRow key={project.id} project={project} compact />

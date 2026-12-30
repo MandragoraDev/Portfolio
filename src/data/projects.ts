@@ -2,6 +2,19 @@ import type { Project, ProjectGroup } from "@/types";
 
 const business: Project[] = [
   {
+    id: "pretty-please",
+    title: "Pretty Please",
+    kind: "Demo",
+    description:
+      "La clienta elige las uñas que le gustan o sube su propia foto, ve desde cuánto cuestan y separa su hora. La dueña confirma en su agenda, lleva la cuenta de los adelantos y tiene listo el recordatorio del día anterior. El salón, los precios y las citas son de ejemplo.",
+    tags: ["TypeScript", "Vite", "Three.js", "WhatsApp"],
+    liveUrl: "https://prettyplease.mandragoradev.com",
+    liveLabel: "Abrir demo",
+    image: "/projects/pretty-please.webp",
+    imageAlt: "Tres pantallas de Pretty Please en el celular: inicio, precio de un diseño y agenda de la dueña",
+    figure: "mass",
+  },
+  {
     id: "retama-spa",
     title: "Retama Spa",
     kind: "Demo",
@@ -23,14 +36,14 @@ const explorations: Project[] = [
     title: "Prime",
     kind: "Proyecto personal",
     description:
-      "Tu gimnasio y tus hábitos convertidos en un RPG: rutinas con sobrecarga progresiva, misiones diarias y una hoja de personaje que sube de nivel. Se instala en el celular y funciona sin internet.",
+      "Tu gimnasio y tus hábitos convertidos en un RPG: cumples misiones, subes de nivel y tu personaje mejora su equipo. Cada quien crea su cuenta, se instala en el celular y funciona sin internet.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "IndexedDB", "Supabase", "PWA"],
     githubUrl: "https://github.com/MandragoraDev/my-prime",
     liveUrl: "https://prime.mandragoradev.com",
     liveLabel: "Abrir app",
     caseUrl: "/proyectos/prime",
-    image: "/projects/prime.webp",
-    imageAlt: "Tres pantallas de Prime en el celular: hoy, gimnasio y personaje",
+    image: "/projects/prime/portada.webp",
+    imageAlt: "Tres pantallas de Prime en el celular: hoy, personaje y progreso",
     figure: "mass",
   },
   {
@@ -63,7 +76,7 @@ const explorations: Project[] = [
   },
 ];
 
-/** El primer proyecto de cada grupo sale grande y los demás van de a dos. */
+/** El primer proyecto de cada grupo sale grande y los demás van de a dos; si solo queda uno, también sale grande. */
 export const projectGroups: ProjectGroup[] = [
   {
     id: "para-tu-negocio",
