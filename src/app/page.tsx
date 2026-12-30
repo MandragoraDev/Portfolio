@@ -62,7 +62,8 @@ export default function Home() {
                   <p className="max-w-[44ch] text-lg text-ash">{intro}</p>
                 </div>
                 <ProjectRow project={first} />
-                {rest.length > 0 && (
+                {rest.length === 1 && <ProjectRow project={rest[0]} />}
+                {rest.length > 1 && (
                   <div className="grid md:grid-cols-2 md:gap-x-14 md:gap-y-20 md:border-t md:border-line md:pt-12">
                     {rest.map((project) => (
                       <ProjectRow key={project.id} project={project} compact />
@@ -93,8 +94,8 @@ export default function Home() {
                   Soy ingeniero de sistemas, desarrollador full stack y AI engineer.
                 </p>
                 <p className="mt-5 max-w-[50ch] text-lg text-ash">
-                  Diseño y desarrollo webs, sistemas a medida y soluciones de IA que le ahorran trabajo
-                  a tu negocio.
+                  Diseño y desarrollo webs, sistemas a medida y automatizaciones con IA que te ahorran
+                  trabajo, tiempo y dinero.
                 </p>
                 <Link
                   href="/#contacto"
