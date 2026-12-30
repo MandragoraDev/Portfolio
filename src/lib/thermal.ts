@@ -25,9 +25,13 @@ uniform vec3 uPointer;  // x, y, fuerza
 uniform vec2 uPulse;    // x, momento de inicio
 
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+// Azar por celda, solo con enteros: con decimales, cada GPU redondea a su manera y la curva da un salto.
+float wrap(float n){return n-169.*floor((n+.5)/169.);}
+float scramble(float n){return wrap((26.*n+1.)*n);}
+float cell(vec2 i){return scramble(wrap(scramble(wrap(i.x))+wrap(i.y)))/168.;}
 float noise(vec2 p){
   vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
-  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+  return mix(mix(cell(i),cell(i+vec2(1,0)),f.x),mix(cell(i+vec2(0,1)),cell(i+vec2(1,1)),f.x),f.y);
 }
 vec3 stop(vec3 from,vec3 to,float a,float b,float t){return mix(from,to,smoothstep(a,b,t));}
 
@@ -190,21 +194,17 @@ const UNIFORMS = [
 ] as const;
 
 // Copia en JavaScript del ruido del shader, para saber por dónde pasa la onda.
-const fract = (n: number) => n - Math.floor(n);
-function hash(x: number, y: number) {
-  const a = fract(x * 123.34);
-  const b = fract(y * 456.21);
-  const d = a * (a + 45.32) + b * (b + 45.32);
-  return fract((a + d) * (b + d));
-}
+const wrap = (n: number) => n - 169 * Math.floor(n / 169);
+const scramble = (n: number) => wrap((26 * n + 1) * n);
+const cell = (x: number, y: number) => scramble(wrap(scramble(wrap(x)) + wrap(y))) / 168;
 function noise(x: number, y: number) {
   const ease = (f: number) => f * f * f * (f * (f * 6 - 15) + 10);
   const i = Math.floor(x);
   const j = Math.floor(y);
   const u = ease(x - i);
   const v = ease(y - j);
-  const top = hash(i, j) * (1 - u) + hash(i + 1, j) * u;
-  const bottom = hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u;
+  const top = cell(i, j) * (1 - u) + cell(i + 1, j) * u;
+  const bottom = cell(i, j + 1) * (1 - u) + cell(i + 1, j + 1) * u;
   return top * (1 - v) + bottom * v;
 }
 function smoothstep(a: number, b: number, n: number) {
